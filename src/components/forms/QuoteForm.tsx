@@ -7,7 +7,39 @@ import { quoteSchema, type QuoteValues } from "../../lib/validation";
 import { submitQuote } from "../../lib/api";
 import { Button } from "../ui/Button";
 
-const categories = ["MacBook Air", "MacBook Pro", "Apple accessories", "Corporate laptops", "IT hardware", "Other"];
+const categories = [
+  "MacBook Air",
+  "MacBook Pro",
+  "MacBook Neo",
+  "iMac",
+  "Mac mini",
+  "iPhone (16 / 17 / 18 & all models)",
+  "Dell Laptop",
+  "HP Laptop",
+  "Lenovo Laptop",
+  "Apple Accessories",
+  "Laptop Service & Repair",
+  "Corporate IT Hardware",
+  "Other"
+];
+
+function detectCategory(product: string | null): string {
+  if (!product) return "";
+  const p = product.toLowerCase();
+  if (p.includes("macbook air")) return "MacBook Air";
+  if (p.includes("macbook pro")) return "MacBook Pro";
+  if (p.includes("macbook neo")) return "MacBook Neo";
+  if (p.includes("imac")) return "iMac";
+  if (p.includes("mac mini")) return "Mac mini";
+  if (p.includes("iphone")) return "iPhone (16 / 17 / 18 & all models)";
+  if (p.includes("dell")) return "Dell Laptop";
+  if (p.includes("hp")) return "HP Laptop";
+  if (p.includes("lenovo")) return "Lenovo Laptop";
+  if (p.includes("airpods") || p.includes("magic") || p.includes("charger") || p.includes("magsafe") || p.includes("case") || p.includes("accessor")) return "Apple Accessories";
+  if (p.includes("service") || p.includes("repair") || p.includes("maintenance")) return "Laptop Service & Repair";
+  return "";
+}
+
 const steps = ["Customer information", "Procurement requirements", "Additional requirements", "Review & submit"];
 
 export function QuoteForm() {
@@ -18,7 +50,7 @@ export function QuoteForm() {
   const [message, setMessage] = useState("");
   const defaults = useMemo(() => ({
     fullName: "", companyName: "", email: "", phone: "", location: "",
-    category: params.get("product")?.includes("MacBook Air") ? "MacBook Air" : params.get("product")?.includes("MacBook Pro") ? "MacBook Pro" : "",
+    category: detectCategory(params.get("product")),
     productName: params.get("product") || "", configuration: "", quantity: 1, budget: "",
     deliveryDate: "", gstin: "", requirements: "", deliveryLocation: ""
   }), [params]);

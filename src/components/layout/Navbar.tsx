@@ -21,7 +21,7 @@ export function Navbar() {
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <div className="nav-shell">
         <Link to="/" className="brand-lockup" aria-label={`${brand.name} home`}>
-          <span className="brand-mark">{brand.logoMark}</span>
+          <img src="/logo.png" alt={`${brand.name} logo`} className="brand-logo-img" />
           <span>{brand.name}</span>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">

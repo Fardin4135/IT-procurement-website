@@ -1,4 +1,4 @@
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Mail, MapPin, Phone} from "lucide-react";
 import { brand } from "../config/brand";
 import { QuoteForm } from "../components/forms/QuoteForm";
@@ -28,7 +28,10 @@ export function Contact() {
 </div>
     </div>
     <div className="contact-form-panel">
-      <div className="form-mode-tabs"><span className={!quoteMode ? "selected" : ""}>General message</span><span className={quoteMode ? "selected" : ""}>Request a quote</span></div>
+      <div className="form-mode-tabs">
+        <Link to="/contact" className={!quoteMode ? "selected" : ""}>General message</Link>
+        <Link to="/contact?intent=quote" className={quoteMode ? "selected" : ""}>Request a quote</Link>
+      </div>
       {quoteMode ? <><SectionHeading title="Tell us what your team needs." description="Complete the steps below. Required fields are marked through validation." /><QuoteForm /></> : <><SectionHeading title="How can we help?" description="Send a message and we'll follow up using your preferred contact details." /><ContactForm /></>}
     </div></div></section></>;
 }

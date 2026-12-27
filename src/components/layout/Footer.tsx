@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="footer-main">
         <div className="footer-brand">
-          <Link to="/" className="brand-lockup"><span className="brand-mark">{brand.logoMark}</span><span>{brand.name}</span></Link>
+          <Link to="/" className="brand-lockup"><img src="/logo.png" alt={`${brand.name} logo`} className="brand-logo-img brand-logo-img-footer" /><span>{brand.name}</span></Link>
           <p>{brand.description}</p>
         </div>
         <div className="footer-column"><h3>Explore</h3>
@@ -18,7 +18,7 @@ export function Footer() {
           <Link to="/services">Corporate procurement</Link><Link to="/contact?intent=quote">Request a quote</Link><Link to="/privacy">Privacy policy</Link><Link to="/terms">Terms and conditions</Link>
         </div>
         <div className="footer-column"><h3>Contact</h3>
-          <a href={`mailto:${brand.email}`}>{brand.email}</a><a href={brand.phone.startsWith("+91 000") ? undefined : `tel:${brand.phone}`}>{brand.phone}</a><span>{brand.location}</span><span>{brand.businessHours}</span>
+          <a href={`mailto:${brand.email}`}>{brand.email}</a><a href={brand.phone.startsWith("+91 000") ? undefined : `tel:${brand.phone}`}>{brand.phone}</a><span>{brand.location}</span>
           <div className="social-links">
             {brand.social.linkedin && <a href={brand.social.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>}
             {brand.social.instagram && <a href={brand.social.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={18} /></a>}

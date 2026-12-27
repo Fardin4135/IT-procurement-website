@@ -4,7 +4,7 @@ export const brand = {
   logoMark: "S",
   tagline: "Business technology, thoughtfully sourced.",
   description:
-    "Business-focused technology procurement, premium Apple devices and tailored IT sourcing for modern organisations.",
+    "Corporate IT procurement partner supplying Apple Mac, iPhone series, Dell, HP & Lenovo laptops, genuine Apple accessories, and business laptop services.",
   email: "sanaenterprises2026@gmail.com",
   phone: "+91 9740300386",
   location: "Bengaluru, Karnataka, India",

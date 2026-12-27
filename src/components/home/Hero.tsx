@@ -1,6 +1,13 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
+
+const highlights = [
+  "MacBook Air, Pro & Neo",
+  "iPhone 16, 17 & 18 Series",
+  "Dell, HP & Lenovo",
+  "Apple Accessories & Services"
+];
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -9,18 +16,28 @@ export function Hero() {
     <section className="hero">
       <div className="hero-grid">
         <motion.div className="hero-copy" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={transition}>
-          <p className="eyebrow eyebrow-on-dark"><span className="eyebrow-dot" /> Corporate IT procurement & technology solutions</p>
+          <p className="eyebrow eyebrow-on-dark"><span className="eyebrow-dot" /> Corporate IT procurement &amp; hardware partner</p>
           <h1>Technology procurement.<br /><em>Made simple.</em></h1>
-          <p className="hero-description">Empowering businesses with reliable technology procurement, premium Apple devices and tailored IT solutions.</p>
-          <div className="hero-actions">
-            <Link to="/solutions" className="button button-light">Explore our solutions <ArrowUpRight size={17} /></Link>
-            <Link to="/contact?intent=quote" className="hero-text-link">Request a quote <ArrowUpRight size={17} /></Link>
+          <p className="hero-description">
+            Partnering with modern businesses to supply Apple Mac, iPhone, Dell, HP &amp; Lenovo laptops, genuine Apple accessories, and dependable laptop services.
+          </p>
+          <div className="hero-chips">
+            {highlights.map(item => (
+              <span key={item} className="hero-chip"><CheckCircle2 size={13} /> {item}</span>
+            ))}
           </div>
-          <div className="hero-note"><span className="note-rule" /> Supporting startups, growing businesses and enterprise teams.</div>
+          <div className="hero-actions">
+            <Link to="/products" className="button button-light">Explore products <ArrowUpRight size={17} /></Link>
+            <Link to="/contact?intent=quote" className="hero-text-link">Request a corporate quote <ArrowUpRight size={17} /></Link>
+          </div>
+          <div className="hero-note"><span className="note-rule" /> Custom quotations with GST documentation.</div>
         </motion.div>
         <motion.div className="hero-visual" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ ...transition, delay: 0.12 }}>
-          <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1500&q=90" alt="Premium laptop in a modern professional workspace" />
-          <div className="hero-image-caption"><span>Technology for the way business works</span><span>01 — 04</span></div>
+          <img src="/images/hero-showcase.jpg" alt="Curated corporate Apple Mac, iPhone, and wireless audio hardware showcase" />
+          <div className="hero-image-caption">
+            <span>Apple · Dell · HP · Lenovo · Accessories · Services</span>
+            <span>01 — 04</span>
+          </div>
         </motion.div>
       </div>
       <a className="hero-scroll" href="#trust"><span>Discover</span><ArrowDown size={15} /></a>
