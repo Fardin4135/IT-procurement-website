@@ -5,21 +5,23 @@ import { partnerSectors, whatWeProvide } from "../data/content";
 import { SectionHeading } from "../components/ui/SectionHeading";
 import { CTASection } from "../components/home/CTASection";
 
+import { brand } from "../config/brand";
+
 const strengths = [
+  {
+    value: "50+",
+    label: "Corporate Partners",
+    text: "Trusted by over 50 corporate organisations across IT, finance, design & operations."
+  },
+  {
+    value: "Authorized",
+    label: "Apple Reseller",
+    text: "Genuine Mac, iPhone 18 Pro / Air / 17 / 17e / 16, iPad lineup & Apple accessories."
+  },
   {
     value: "Multi-Brand",
     label: "Apple, Dell, HP & Lenovo",
     text: "Single procurement partner for mixed Mac & Windows corporate fleets."
-  },
-  {
-    value: "All Variants",
-    label: "iPhone",
-    text: "Complete models, storage tiers, colours, and earlier models on request."
-  },
-  {
-    value: "Full Ecosystem",
-    label: "Almost All Apple Accessories",
-    text: "AirPods, keyboards, mice, MagSafe, adapters, hubs, cases, sleeves & more."
   },
   {
     value: "End-to-End",
@@ -33,10 +35,17 @@ export function About() {
     <>
       <section className="page-hero">
         <div className="container">
-          <p className="eyebrow eyebrow-on-dark"><span className="eyebrow-dot" /> About SANA ENTERPRISES</p>
+          <div className="hero-badge-row">
+            <span className="authorized-reseller-badge">
+              <ShieldCheck size={14} /> {brand.authorizedBadge}
+            </span>
+            <span className="partner-stat-badge">
+              {brand.partnerCount} Corporate Partners
+            </span>
+          </div>
           <h1>Your corporate partner for<br /><em>hardware &amp; services.</em></h1>
           <p>
-            We partner with businesses and corporate teams across industries to supply Apple Mac, iPhones, Dell, HP &amp; Lenovo laptops, genuine Apple accessories, and dependable laptop services — all through one transparent, accountable relationship.
+            An <strong>Authorized Apple Reseller</strong> already partnered with <strong>50+ corporate companies</strong> to supply Apple Mac, iPhones, iPads, Dell, HP &amp; Lenovo laptops, genuine Apple accessories, and dependable laptop services.
           </p>
         </div>
       </section>
@@ -57,8 +66,8 @@ export function About() {
             <div className="about-image-badge">
               <Building2 size={18} />
               <div>
-                <strong>Corporate Partnerships</strong>
-                <span>Supporting growing teams &amp; established organisations</span>
+                <strong>50+ Corporate Partners</strong>
+                <span>Authorized Apple Reseller · Trusted across industries</span>
               </div>
             </div>
           </motion.div>
@@ -67,18 +76,18 @@ export function About() {
             <SectionHeading
               eyebrow="WHO WE ARE"
               title="Built on trust, partnerships, and dependable IT sourcing"
-              description="SANA ENTERPRISES is already partnered with corporate companies that rely on us for smooth, honest, and responsive technology procurement."
+              description="SANA ENTERPRISES is an Authorized Apple Reseller already partnered with 50+ corporate companies that rely on us for smooth, honest, and responsive technology procurement."
             />
             <p>
-              Whether you are equipping a brand-new team with MacBook Air, MacBook Pro, or MacBook Neo units, upgrading leadership devices with the latest iPhone series, or rolling out Dell, HP, and Lenovo laptops across departments — we handle the sourcing, documentation, and coordination so your team stays productive.
+              Whether you are equipping a brand-new team with MacBook Air, MacBook Pro, MacBook Neo, iMac, or Mac mini units, upgrading leadership devices with iPhone 18 Pro (Burgundy, Glacier, Silver &amp; Black), iPhone Air, iPhone 17, 17e, or 16, supplying iPad Pro / Air / iPad / mini fleets, or rolling out Dell, HP, and Lenovo laptops across departments — we handle the sourcing, documentation, and coordination so your team stays productive.
             </p>
             <p>
               Beyond hardware sales, we supply almost the entire range of genuine Apple accessories and provide hands-on laptop services, diagnostics, upgrades, and maintenance to keep your fleet running reliably long after delivery.
             </p>
             <div className="about-check-list">
-              <span><CheckCircle2 size={16} /> Active corporate partnerships &amp; repeat clients</span>
-              <span><CheckCircle2 size={16} /> GST-compliant quotations &amp; transparent documentation</span>
-              <span><CheckCircle2 size={16} /> Dedicated sales &amp; post-delivery service support</span>
+              <span><CheckCircle2 size={16} /> Authorized Apple Reseller — genuine warranty &amp; devices</span>
+              <span><CheckCircle2 size={16} /> 50+ corporate partners &amp; repeat business clients</span>
+              <span><CheckCircle2 size={16} /> GST-compliant quotations &amp; dedicated service support</span>
             </div>
             <div className="about-inline-actions">
               <Link to="/products" className="button button-primary">Explore our products <ArrowUpRight size={17} /></Link>
@@ -134,8 +143,8 @@ export function About() {
           <div className="partners-header">
             <SectionHeading
               eyebrow="CORPORATE PARTNERSHIPS"
-              title="Partnering across modern industries"
-              description="We have partnered with corporate companies across diverse sectors — helping founders, IT managers, and procurement teams source authentic hardware and keep fleets maintained."
+              title="Trusted by 50+ corporate partners across industries"
+              description="We have partnered with 50+ corporate companies across diverse sectors — helping founders, IT managers, and procurement teams source authorized hardware and keep fleets maintained."
               light
             />
             <div className="partner-trust-card">

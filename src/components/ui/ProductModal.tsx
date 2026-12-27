@@ -11,10 +11,13 @@ type ProductModalProps = {
 
 export function ProductModal({ product, onClose }: ProductModalProps) {
   const [selectedVariant, setSelectedVariant] = useState<string>("");
+  const [selectedColor, setSelectedColor] = useState<string>("");
 
   useEffect(() => {
     if (product) {
       setSelectedVariant(product.variants[0] || "");
+      // Start on first swatch only if it has a dedicated image, or leave blank to show the lineup
+      setSelectedColor(product.colors?.[0]?.name || "");
       const onKey = (e: KeyboardEvent) => {
         if (e.key === "Escape") onClose();
       };
@@ -28,12 +31,23 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
     }
   }, [product, onClose]);
 
-  const quoteTarget = product
-    ? `/contact?intent=quote&product=${encodeURIComponent(
+  const gallerySwatches = (product?.colors || []).filter(c => Boolean(c.image));
+  const matchedSwatch = product?.colors?.find(c => c.name === selectedColor);
+  const displayImage = matchedSwatch?.image || product?.image || "";
+
+  const quoteName = product
+    ? [
         selectedVariant && selectedVariant !== product.name
           ? `${product.name} — ${selectedVariant}`
-          : product.name
-      )}`
+          : product.name,
+        selectedColor ? `(${selectedColor})` : ""
+      ]
+        .filter(Boolean)
+        .join(" ")
+    : "";
+
+  const quoteTarget = product
+    ? `/contact?intent=quote&product=${encodeURIComponent(quoteName)}`
     : "/contact?intent=quote";
 
   return (
@@ -67,18 +81,85 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
               <X size={20} />
             </button>
 
-            <div className="product-modal-media">
-              <img src={product.image} alt={product.imageAlt} />
-              <div className="product-media-overlay">
-                <span className="product-cat-pill">{product.categoryLabel}</span>
-                {product.badge && <span className="product-badge-pill">{product.badge}</span>}
+            <div className="product-modal-media-col">
+              <div className="product-modal-media product-media-studio">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={displayImage}
+                    src={displayImage}
+                    alt={selectedColor ? `${product.name} in ${selectedColor}` : product.imageAlt}
+                    initial={{ opacity: 0.2, scale: 0.985 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0.2 }}
+                    transition={{ duration: 0.2 }}
+                  />
+                </AnimatePresence>
+                <div className="product-media-overlay">
+                  <span className="product-cat-pill">{product.categoryLabel}</span>
+                  {selectedColor && <span className="product-badge-pill">{selectedColor}</span>}
+                </div>
               </div>
+
+              {gallerySwatches.length > 1 && (
+                <div className="modal-thumb-strip" role="tablist" aria-label="Preview finishes">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={selectedColor === ""}
+                    className={`modal-thumb ${selectedColor === "" ? "is-active" : ""}`}
+                    onClick={() => setSelectedColor("")}
+                    title="View full lineup"
+                  >
+                    <img src={product.image} alt={`${product.name} lineup`} />
+                    <span>All</span>
+                  </button>
+                  {gallerySwatches.map(swatch => {
+                    const isActive = selectedColor === swatch.name;
+                    return (
+                      <button
+                        key={swatch.name}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        className={`modal-thumb ${isActive ? "is-active" : ""}`}
+                        onClick={() => setSelectedColor(swatch.name)}
+                        title={swatch.name}
+                      >
+                        <img src={swatch.image!} alt={`${product.name} in ${swatch.name}`} />
+                        <span>{swatch.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             <div className="product-modal-content">
               <p className="eyebrow">{product.eyebrow}</p>
               <h2 id="product-modal-title">{product.name}</h2>
               <p className="product-modal-desc">{product.description}</p>
+
+              {product.colors && product.colors.length > 0 && (
+                <div className="product-modal-section">
+                  <span className="product-modal-label">
+                    Finish — <strong>{selectedColor || "All colours"}</strong>
+                  </span>
+                  <div className="color-swatch-dots color-swatch-dots-lg">
+                    {product.colors.map(color => (
+                      <button
+                        key={color.name}
+                        type="button"
+                        title={color.name}
+                        aria-label={color.name}
+                        aria-pressed={selectedColor === color.name}
+                        className={`color-swatch-dot color-swatch-dot-lg ${selectedColor === color.name ? "is-selected" : ""}`}
+                        style={{ backgroundColor: color.hex }}
+                        onClick={() => setSelectedColor(color.name)}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="product-modal-section">
                 <span className="product-modal-label">Available models &amp; variants</span>

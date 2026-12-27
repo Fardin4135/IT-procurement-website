@@ -8,7 +8,18 @@ import { SectionHeading } from "../components/ui/SectionHeading";
 export function Contact() {
   const [params] = useSearchParams();
   const quoteMode = params.get("intent") === "quote" || Boolean(params.get("product"));
-  return <><section className="page-hero page-hero-compact"><div className="container"><p className="eyebrow">LET'S TALK</p><h1>Start with a<br /><em>conversation.</em></h1><p>Tell us about your business technology requirements. We'll take it from there.</p></div></section>
+  return <>
+    <section className="page-hero page-hero-compact page-hero-contact">
+      <div className="page-hero-bg" aria-hidden="true">
+        <img src="/images/contact-partnership-hero.jpg" alt="" />
+        <div className="page-hero-scrim" />
+      </div>
+      <div className="container page-hero-content">
+        <p className="eyebrow eyebrow-on-dark"><span className="eyebrow-dot" /> LET&apos;S TALK</p>
+        <h1>Start with a<br /><em>conversation.</em></h1>
+        <p>Tell us about your business technology requirements. We&apos;ll take it from there.</p>
+      </div>
+    </section>
     <section className="section contact-section"><div className="container contact-layout"><div className="contact-details"><SectionHeading eyebrow="CONTACT DETAILS" title="We're ready to understand your requirements." description="Use the details below or send a message. Contact information can be updated centrally in the brand configuration." />
       <div className="contact-detail"><Mail /><div><span>Email</span><a href={`mailto:${brand.email}`}>{brand.email}</a></div></div>
       <div className="contact-detail"><Phone /><div><span>Phone</span><p>{brand.phone}</p></div></div>

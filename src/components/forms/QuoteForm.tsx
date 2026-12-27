@@ -13,7 +13,8 @@ const categories = [
   "MacBook Neo",
   "iMac",
   "Mac mini",
-  "iPhone (16 / 17 / 18 & all models)",
+  "iPhone (18 Pro / Air / 17 / 17e / 16)",
+  "iPad (Pro / Air / iPad / mini)",
   "Dell Laptop",
   "HP Laptop",
   "Lenovo Laptop",
@@ -31,7 +32,8 @@ function detectCategory(product: string | null): string {
   if (p.includes("macbook neo")) return "MacBook Neo";
   if (p.includes("imac")) return "iMac";
   if (p.includes("mac mini")) return "Mac mini";
-  if (p.includes("iphone")) return "iPhone (16 / 17 / 18 & all models)";
+  if (p.includes("iphone")) return "iPhone (18 Pro / Air / 17 / 17e / 16)";
+  if (p.includes("ipad")) return "iPad (Pro / Air / iPad / mini)";
   if (p.includes("dell")) return "Dell Laptop";
   if (p.includes("hp")) return "HP Laptop";
   if (p.includes("lenovo")) return "Lenovo Laptop";

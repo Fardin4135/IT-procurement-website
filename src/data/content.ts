@@ -5,9 +5,9 @@ import {
 } from "lucide-react";
 
 export const trustItems = [
-  { title: "Corporate partnerships", text: "Trusted procurement partner for growing companies.", icon: Building2 },
-  { title: "Apple & Windows range", text: "Mac, iPhone, Dell, HP, Lenovo & accessories.", icon: Laptop },
-  { title: "Genuine sourcing", text: "Authentic hardware with GST documentation.", icon: ShieldCheck },
+  { title: "Authorized Apple Reseller", text: "Genuine Mac, iPhone, iPad & Apple accessories.", icon: ShieldCheck },
+  { title: "50+ corporate partners", text: "Trusted procurement partner across industries.", icon: Building2 },
+  { title: "Apple & Windows range", text: "Mac, iPhone, iPad, Dell, HP & Lenovo fleets.", icon: Laptop },
   { title: "Sales & laptop services", text: "From device delivery to service & support.", icon: Wrench }
 ];
 
@@ -102,11 +102,20 @@ export const whatWeProvide = [
   {
     id: "iphones",
     eyebrow: "APPLE iPHONE FLEET",
-    title: "iPhone 16, 17 & 18 Series",
-    description: "Every model and variant — Pro, Pro Max, Air/Plus, and standard — across finishes and storage tiers for executive and bulk orders.",
-    image: "/images/iphone-18-series.jpg",
+    title: "iPhone 18 Pro, Air, 17, 17e & 16",
+    description: "Featuring iPhone 18 Pro (Burgundy, Glacier, Silver & Black), iPhone Air, dual-camera iPhone 17, 17e, and iPhone 16 series.",
+    image: "/images/iphone-18-burgundy.jpg",
     link: "/products?category=iphone",
     cta: "Explore iPhones"
+  },
+  {
+    id: "ipads",
+    eyebrow: "APPLE iPAD LINEUP",
+    title: "iPad Pro, Air, iPad & mini",
+    description: "All sizes and Wi-Fi / Cellular options across iPad Pro, iPad Air, standard iPad, and compact iPad mini for mobile teams.",
+    image: "/images/ipad-air.jpg",
+    link: "/products?category=ipad",
+    cta: "Explore iPads"
   },
   {
     id: "windows",
@@ -121,7 +130,7 @@ export const whatWeProvide = [
     id: "accessories",
     eyebrow: "GENUINE ACCESSORIES",
     title: "Almost All Apple Accessories",
-    description: "AirPods, Magic Keyboard, Mouse & Trackpad, Apple Pencil, MagSafe chargers, adapters, cables, docks, cases, sleeves & AirTags.",
+    description: "Magic Keyboard, Mouse & Trackpad, Apple Pencil, AirPods, MagSafe chargers, adapters, cables, docks, cases, sleeves & AirTags.",
     image: "/images/apple-accessories-input.jpg",
     link: "/products?category=accessories",
     cta: "Explore accessories"

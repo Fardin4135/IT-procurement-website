@@ -8,7 +8,7 @@ import { ProductModal } from "../components/ui/ProductModal";
 import { CTASection } from "../components/home/CTASection";
 
 function parseCategory(value: string | null): "all" | ProductCategory {
-  if (value === "mac" || value === "iphone" || value === "windows" || value === "accessories") {
+  if (value === "mac" || value === "iphone" || value === "ipad" || value === "windows" || value === "accessories") {
     return value;
   }
   return "all";

@@ -2,6 +2,8 @@ export const brand = {
   name: "SANA ENTERPRISES",
   shortName: "SANA ENTERPRISES",
   logoMark: "S",
+  authorizedBadge: "Authorized Apple Reseller",
+  partnerCount: "50+",
   tagline: "Business technology, thoughtfully sourced.",
   description:
     "Corporate IT procurement partner supplying Apple Mac, iPhone series, Dell, HP & Lenovo laptops, genuine Apple accessories, and business laptop services.",

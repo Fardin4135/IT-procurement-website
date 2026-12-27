@@ -25,7 +25,7 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="footer-bottom"><span>© {year} {brand.name}. All rights reserved.</span><span>Business technology, thoughtfully sourced.</span></div>
+      <div className="footer-bottom"><span>© {year} {brand.name}. All rights reserved.</span><span>{brand.authorizedBadge} · {brand.partnerCount} Corporate Partners</span></div>
     </footer>
   );
 }
